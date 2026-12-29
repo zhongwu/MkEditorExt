@@ -87,6 +87,8 @@ graph LR
 
 按一下公式或圖表即可檢視和編輯它的原始碼。有錯誤的公式或圖表會顯示錯誤訊息，並保留你的文字。
 
+使用圖表角落的按鈕，或按住 `Ctrl/Cmd` 並捲動滑鼠滾輪來縮放圖表，拖曳即可平移。這只影響顯示，不會變更檔案或匯出結果。
+
 ## 使用方式
 
 開啟一個 `.md` 檔案，以滑鼠右鍵按一下它的索引標籤，選擇**以下列方式重新開啟編輯器…**，然後選擇 **Markdown Minimal Diff Editor**。除非你把它設為預設編輯器，否則它不會取代 VS Code 的預設編輯器。你也可以使用 Markdown 檔案標題列上的按鈕，或在命令選擇區中執行 **Markdown Minimal Diff Editor: 在 Markdown Minimal Diff Editor 中開啟**。

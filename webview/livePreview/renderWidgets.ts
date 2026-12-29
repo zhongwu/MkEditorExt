@@ -4,7 +4,8 @@
 import { EditorView, WidgetType } from '@codemirror/view';
 import { loadKatex, loadMermaid } from './lazy';
 import { l10n } from '../l10n';
-import { indentBy, revealOnMouseDown } from './widgets';
+import { attachPanZoom } from './panZoom';
+import { indentBy, revealOnMouseDown, revealSource } from './widgets';
 
 export class MathWidget extends WidgetType {
   constructor(
@@ -102,12 +103,22 @@ export class MermaidWidget extends WidgetType {
     const el = document.createElement('div');
     el.className = 'cm-md-mermaid';
     indentBy(el, this.indent);
-    el.setAttribute('role', 'img');
-    el.setAttribute(
+    const frame = document.createElement('div');
+    frame.className = 'cm-md-mermaid-frame';
+    // Only the drawing is an image: a screen reader could not reach buttons inside one.
+    const stage = document.createElement('div');
+    stage.className = 'cm-md-mermaid-stage';
+    stage.setAttribute('role', 'img');
+    stage.setAttribute(
       'aria-label',
       l10n.t('Mermaid diagram: {0}', this.source.replace(/\s+/g, ' ').trim().slice(0, 200)),
     );
-    el.textContent = l10n.t('Rendering diagram…');
+    stage.textContent = l10n.t('Rendering diagram…');
+    frame.append(stage);
+    el.append(
+      frame,
+      attachPanZoom(frame, stage, this.source, () => revealSource(el, view)),
+    );
     for (const item of activeDiagrams) {
       if (!item.el.isConnected) activeDiagrams.delete(item);
     }
@@ -117,17 +128,17 @@ export class MermaidWidget extends WidgetType {
         .then((svg) => {
           el.className = 'cm-md-mermaid cm-md-mermaid-done';
           // Mermaid's "strict" security level has already sanitized the diagram's text.
-          el.innerHTML = svg;
+          stage.innerHTML = svg;
         })
         .catch((error: unknown) => {
           el.className = 'cm-md-mermaid cm-md-mermaid-error';
           const message = error instanceof Error ? error.message : String(error);
-          el.textContent = l10n.t('Diagram could not be drawn: {0}', message.split('\n')[0]);
+          stage.textContent = l10n.t('Diagram could not be drawn: {0}', message.split('\n')[0]);
         })
         .finally(() => view.requestMeasure());
     };
     activeDiagrams.add({ el, draw });
     draw();
-    return revealOnMouseDown(el, view);
+    return el;
   }
 }

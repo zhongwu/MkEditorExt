@@ -155,6 +155,7 @@ Everything below is a CodeMirror decoration or widget over unchanged text. **Not
 - **Task checkboxes:** clicking one toggles `[ ]` ↔ `[x]` with a one-character edit.
 - **Tables, math blocks, Mermaid diagrams, horizontal rules:** shown rendered while the cursor is outside the block; moving the cursor into the block shows its source. They are drawn at the top level and inside (nested) list items, indented under the item's text (`blockPlace` in `blocks.ts`). Inside a quote they are shown as source, and so is a table on the line of a list marker.
 - **Table cells and pipes (decided 2026-11-16):** a row is split at every unescaped pipe, as GitHub does, and cells beyond the header's column count are not shown. One exception: a row that would have too many cells is read again with the pipes inside `$…$` formulas left alone, so `| a | $|x|$ |` is two cells (`rowCells` in `src/tableCells.ts`, shared by the live preview and the export). GitHub and VS Code's preview split such a row; `\|` is the portable way to write it, a cell edited in the table is saved that way, and in a table cell `\|` inside a formula means `|`. Formulas in cells are drawn with KaTeX.
+- **Diagram zoom (decided 2026-12-29):** Mermaid diagrams zoom with corner buttons or `Ctrl/Cmd`+wheel and pan by dragging (`panZoom.ts`). It is a CSS transform in a frame of fixed size, so the text below does not move, and it never touches the file or the export. A click that is not a drag still opens the source, on release instead of on press. The view is kept per diagram source while the editor is open, so it survives scrolling and theme changes and starts over when the source changes.
 - **Front matter:** shown as a bordered summary of its `key: value` lines. Clicking it or moving the cursor in shows the YAML source as plain monospace text.
 - **Raw HTML blocks:** shown as source by default. The `mdEditor.renderHtml` setting draws them after sanitizing with DOMPurify (no scripts, styles, forms or frames; links never navigate; images resolve like Markdown images).
 - Widgets are not in `EditorView.atomicRanges`: CodeMirror already skips a replaced range with the arrow keys, and the cursor reaching its edge counts as touching it (see `reveal.ts`), so the source appears. Clicking a widget puts the cursor in its source.
@@ -243,6 +244,7 @@ script-src 'nonce-${nonce}';
       - 📄 `blocks.ts` — block widgets and the ranges they replace
       - 📄 `widgets.ts` — checkbox, rule, table, and other widgets
       - 📄 `renderWidgets.ts` — math and Mermaid
+      - 📄 `panZoom.ts` — zooming and panning diagrams
       - 📄 `tableEdit.ts` — editing table cells, rows, and columns in place
       - 📄 `completion.ts` — `#heading` anchor completion
       - 📄 `composition.ts` — IME composition tracking

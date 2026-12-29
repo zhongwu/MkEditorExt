@@ -87,6 +87,8 @@ They are drawn in place, in the colours of your VS Code theme, inside list items
 
 Click a formula or diagram to see and edit its source. A formula or diagram with a mistake shows the error and keeps your text.
 
+Zoom a diagram with the buttons in its corner or with `Ctrl/Cmd` and the mouse wheel, and drag to move around in it. This changes only the view, not the file or an export.
+
 ## Using it
 
 Open a `.md` file, right-click its tab, choose **Reopen Editor With…**, then **Markdown Minimal Diff Editor**. It never replaces VS Code's default editor unless you make it the default. You can also use the button in the title bar of a Markdown file, or run **Markdown Minimal Diff Editor: Open in Markdown Minimal Diff Editor** from the Command Palette.

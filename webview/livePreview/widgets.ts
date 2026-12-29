@@ -27,10 +27,14 @@ export function revealOnMouseDown(element: HTMLElement, view: EditorView): HTMLE
   element.addEventListener('mousedown', (event) => {
     if (event.button !== 0) return;
     event.preventDefault();
-    view.dispatch({ selection: { anchor: view.posAtDOM(element) } });
-    view.focus();
+    revealSource(element, view);
   });
   return element;
+}
+
+export function revealSource(element: HTMLElement, view: EditorView): void {
+  view.dispatch({ selection: { anchor: view.posAtDOM(element) } });
+  view.focus();
 }
 
 function renderSpans(spans: readonly Span[], parent: HTMLElement, view?: EditorView): void {

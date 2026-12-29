@@ -75,12 +75,55 @@ export const livePreviewTheme = EditorView.theme({
   '.cm-md-math-display': { margin: '0.4em 24px', textAlign: 'center', overflowX: 'auto' },
   '.cm-md-math-error': { color: 'var(--vscode-errorForeground)' },
   '.cm-md-mermaid': {
+    position: 'relative',
     margin: '0.4em 24px',
     textAlign: 'center',
     color: muted,
     fontSize: '0.9em',
   },
-  '.cm-md-mermaid-done svg': { maxWidth: '100%', height: 'auto' },
+  '.cm-md-mermaid-done .cm-md-mermaid-stage svg': { maxWidth: '100%', height: 'auto' },
+  // Zooming is a transform inside this frame, so it never moves the text below.
+  '.cm-md-mermaid-frame': { overflow: 'hidden' },
+  '.cm-md-mermaid-stage': { transformOrigin: '0 0' },
+  '.cm-md-mermaid-pannable': { cursor: 'grab' },
+  '.cm-md-mermaid-panning': { cursor: 'grabbing' },
+  '.cm-md-mermaid-zoom': {
+    display: 'none',
+    position: 'absolute',
+    top: '4px',
+    right: '4px',
+    gap: '2px',
+    padding: '2px',
+    border:
+      '1px solid var(--vscode-editorWidget-border, var(--vscode-panel-border, rgba(128, 128, 128, 0.35)))',
+    borderRadius: '4px',
+    backgroundColor: 'var(--vscode-editorWidget-background, var(--vscode-editor-background))',
+  },
+  // Transparent, not hidden, until needed: the buttons must stay reachable with Tab.
+  '.cm-md-mermaid-done .cm-md-mermaid-zoom': { display: 'flex', opacity: '0' },
+  '.cm-md-mermaid-done:hover .cm-md-mermaid-zoom, .cm-md-mermaid-zoom:focus-within': {
+    opacity: '1',
+  },
+  '.cm-md-mermaid-zoom button': {
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    width: '22px',
+    height: '22px',
+    padding: '0',
+    border: 'none',
+    borderRadius: '3px',
+    background: 'transparent',
+    color: 'var(--vscode-foreground)',
+    cursor: 'pointer',
+  },
+  '.cm-md-mermaid-zoom button:hover': {
+    backgroundColor: 'var(--vscode-toolbar-hoverBackground, var(--vscode-list-hoverBackground))',
+  },
+  '.cm-md-mermaid-zoom button:focus-visible': {
+    outline: '1px solid var(--vscode-focusBorder)',
+    outlineOffset: '-1px',
+  },
   '.cm-md-mermaid-error': { color: 'var(--vscode-errorForeground)', textAlign: 'left' },
 
   '.cm-md-alert': { '--md-quote-bar': 'var(--md-alert-color)' },

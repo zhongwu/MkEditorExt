@@ -93,5 +93,8 @@
   "Previous Change": "上一個變更",
   "Next Change": "下一個變更",
   "Revert Change": "還原變更",
-  "… and {0} more lines": "… 還有 {0} 行"
+  "… and {0} more lines": "… 還有 {0} 行",
+  "Zoom in": "放大",
+  "Zoom out": "縮小",
+  "Reset zoom": "重設縮放"
 }
