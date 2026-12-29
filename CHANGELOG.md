@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.16 (2026-12-29)
+
+- Click a Git change bar to see that change in place, with the removed and added lines and the changed text highlighted. A button in the panel reverts just that change to the staged text (not in Reading mode). `Alt+F5` and `Shift+Alt+F5` go to the next and previous change.
+- Git change bars are easier to click, and also appear beside tables, diagrams and other drawn blocks.
+- Mermaid diagrams can be zoomed with the buttons in their corner or with `Ctrl/Cmd` and the mouse wheel, and moved by dragging. A click still opens the source, now when the button is released.
+
 ## 0.1.15 (2026-11-16)
 
 - A table row with a formula that contains pipes, such as `$|G_x|$`, keeps the formula in one cell. Before, each pipe started a new cell and the row grew wider than the table. The HTML and PDF export does the same, and so do the column insert and delete actions. GitHub and VS Code's own preview still split such a row; writing the pipes as `\|` works everywhere, and editing the cell in the table does that for you.
