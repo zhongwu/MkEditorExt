@@ -85,5 +85,13 @@
   "Insert column right": "在右側插入欄",
   "Delete column": "刪除欄",
   "1 word": "1 個字詞",
-  "{0} words": "{0} 個字詞"
+  "{0} words": "{0} 個字詞",
+  "Git diff": "Git 差異",
+  "Added": "已新增",
+  "Modified": "已修改",
+  "Deleted": "已刪除",
+  "Previous Change": "上一個變更",
+  "Next Change": "下一個變更",
+  "Revert Change": "還原變更",
+  "… and {0} more lines": "… 還有 {0} 行"
 }

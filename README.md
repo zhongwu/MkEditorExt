@@ -32,7 +32,7 @@ Everything else in the file stays as it was, including your line endings (`\r\n`
 - **Tables you can edit in place:** click a cell and type. `Tab` moves to the next cell and `ArrowUp`/`ArrowDown` move between rows, with buttons to insert or delete rows and columns without re-aligning the table. Only the touched cells or pipes change in the file. A `☐`, `☑` or `☒` anywhere in a cell is drawn as a checkbox, and each click goes to the next of the three (open, done, crossed out, then open again). While the cursor is in a cell (you are editing it, or the table shows its source), the toolbar's `☐` and `☑` buttons type them, and a `[ ]` or `[x]` you type becomes `☐` or `☑` when you leave the cell. They are ordinary characters, so every app shows them. Inline math (`$x$`) inside cells is drawn too.
 - **Task checkboxes:** a click toggles `[ ]` and `[x]`, a one-character edit.
 - **Fenced code blocks:** syntax-highlighted in place; when the cursor is outside a block, its header shows the language name and a **Copy** button.
-- **Change bars for files under Git:** as in VS Code's own editor, a green bar marks added lines, a blue bar changed lines and a red mark where lines were removed, compared with the staged version of the file. They follow your typing and use VS Code's built-in Git extension.
+- **Change bars for files under Git:** as in VS Code's own editor, a green bar marks added lines, a blue bar changed lines and a red mark where lines were removed, compared with the staged version of the file. They follow your typing and use VS Code's built-in Git extension. Click any bar to peek at the diff inline and revert that change, or jump between changes with `Alt+F5` / `Shift+Alt+F5`.
 - **Drawn like VS Code's Markdown preview:** lists are indented the same way (with `•`, `◦` and `▪` for nested bullets), and level 1 and 2 headings have a thin line under them.
 - **Formatting toolbar and shortcuts**, list continuation on Enter, pasted links, and **Find and Replace** (`Ctrl/Cmd+F`, `Ctrl+H`) that searches the whole document and reveals hidden Markdown source when jumping to a match.
 - **Images:** paste or drop an image file (hold Shift while dropping) and it is saved to an `assets/` folder next to the document. Or use the Image button.
@@ -103,6 +103,7 @@ Open a `.md` file, right-click its tab, choose **Reopen Editor With…**, then *
 | `Ctrl/Cmd+Enter` | Tick or untick the task on the line |
 | `Ctrl/Cmd+Alt+M` | Switch to Source mode and back |
 | `Ctrl/Cmd+Shift+O` | Go to Heading |
+| `Alt+F5`, `Shift+Alt+F5` | Next / previous Git change |
 | `Ctrl/Cmd+F`, `Ctrl+H` | Find and replace |
 
 ### Settings
@@ -122,7 +123,7 @@ PDF export uses Google Chrome or Microsoft Edge installed on the same machine as
 ## Limits
 
 - VS Code's Outline view and breadcrumbs stay empty in this editor, because VS Code only fills them for text editors. Use **Go to Heading** (`Ctrl/Cmd+Shift+O`) instead, or reopen the file in the Text Editor to see the Outline.
-- Change bars need the file to be on disk in a Git repository, and the built-in Git extension to be enabled. Clicking a bar does not open a diff.
+- Change bars need the file to be on disk in a Git repository, and the built-in Git extension to be enabled.
 - Math, diagrams and tables inside a quote (`> `) are shown as source.
 - Very large files (over 10 MB) take a few seconds to be formatted at the far end after you jump there.
 - Images next to a document on a virtual file system (such as a GitHub repository opened in the editor) cannot be shown.

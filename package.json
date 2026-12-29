@@ -89,6 +89,16 @@
         "command": "mdEditor.exportPdf",
         "title": "%command.exportPdf.title%",
         "category": "%command.category%"
+      },
+      {
+        "command": "mdEditor.nextChange",
+        "title": "%command.nextChange.title%",
+        "category": "%command.category%"
+      },
+      {
+        "command": "mdEditor.previousChange",
+        "title": "%command.previousChange.title%",
+        "category": "%command.category%"
       }
     ],
     "keybindings": [
@@ -102,6 +112,16 @@
         "command": "mdEditor.goToHeading",
         "key": "ctrl+shift+o",
         "mac": "cmd+shift+o",
+        "when": "activeCustomEditorId == 'mdEditor.editor'"
+      },
+      {
+        "command": "mdEditor.nextChange",
+        "key": "alt+f5",
+        "when": "activeCustomEditorId == 'mdEditor.editor'"
+      },
+      {
+        "command": "mdEditor.previousChange",
+        "key": "shift+alt+f5",
         "when": "activeCustomEditorId == 'mdEditor.editor'"
       }
     ],

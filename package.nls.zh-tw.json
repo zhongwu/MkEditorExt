@@ -7,6 +7,8 @@
   "command.insertImage.title": "插入圖片",
   "command.exportHtml.title": "匯出為 HTML",
   "command.exportPdf.title": "匯出為 PDF",
+  "command.nextChange.title": "移至下一個變更",
+  "command.previousChange.title": "移至上一個變更",
   "config.defaultMode.description": "開啟 Markdown 檔案時的顯示方式。在此工作區選過模式後，會改用你上次選擇的模式。",
   "config.proseFontFamily.description": "編輯器中文字的字型（CSS `font-family`）。留空則使用 VS Code 的介面字型。程式碼一律使用 `#editor.fontFamily#`。",
   "config.browserPath.description": "Google Chrome、Microsoft Edge 或 Chromium 的程式檔，供 **匯出為 PDF** 使用。留空則在常見位置尋找。只能在使用者設定中設定。",

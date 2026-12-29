@@ -87,6 +87,8 @@ export type HostMessage =
   | { type: 'revealLine'; line: number }
   /** The text of the file as Git has it, for the change bars; null if it is not in Git. */
   | { type: 'gitBase'; text: string | null }
+  /** Jump to the next or previous Git change in the document. */
+  | { type: 'navigateChange'; direction: 'next' | 'previous' }
   /** Draw these Mermaid sources and answer with `diagrams` (for Export to HTML). */
   | { type: 'drawDiagrams'; id: number; sources: string[] }
   /** Highlight these fenced code blocks and answer with `highlightedCode` (for Export to HTML). */

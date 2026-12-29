@@ -110,6 +110,7 @@ Host → webview:
 | `imageSaved` | `{ id, path, alt? }`: the image sent as `pasteImage` `id` (or picked with `chooseImage`, `id: 0`) was saved at `path`, relative to the document. The webview then inserts the link as a normal `edit`. |
 | `revealLine` | `{ line }`: put the cursor at the start of that line and scroll it to the top (Go to Heading and `#anchor` links). |
 | `gitBase` | `{ text }`: the staged Git text of the file (`null` if not tracked) for `gitGutter.ts`. |
+| `navigateChange` | `{ direction }`: `'next'` or `'previous'`, jumping the inline Git diff peek to that change (`Alt+F5` / `Shift+Alt+F5`). |
 | `drawDiagrams` | `{ id, sources }`: render Mermaid diagrams to SVG for export. |
 | `highlightCode` | `{ id, blocks }`: syntax-highlight fenced code blocks for export. |
 | `settings` | `{ settings }`, sent just before `init` and again on `onDidChangeConfiguration`. Kept separate from the sync messages so `DocumentSync` only deals with text. |
@@ -220,7 +221,7 @@ script-src 'nonce-${nonce}';
     - 📄 `headings.ts` — Go to Heading
     - 📄 `links.ts` — link handling
     - 📄 `gitBase.ts` — watches the staged Git text of open documents
-    - 📄 `lineDiff.ts` — Myers line diff for Git change bars
+    - 📄 `lineDiff.ts` — Myers line diff, inline span diff, hunk navigation, and minimal single-hunk revert edits for Git change bars
     - 📄 `wordCount.ts` — document word count for the status bar
     - 📄 `util/nonce.ts` — CSP nonce
   - **📁 webview/** — the editor inside the webview (runs in the browser)
@@ -230,7 +231,7 @@ script-src 'nonce-${nonce}';
     - 📄 `commands.ts` — formatting commands and shortcuts, minimal-edit rule (§3.6)
     - 📄 `toolbar.ts` — the toolbar
     - 📄 `modes.ts` — Live, Source and Reading
-    - 📄 `gitGutter.ts` — Git change bars in the editor gutter
+    - 📄 `gitGutter.ts` — interactive Git change bars, inline diff peek, single-hunk revert, and change navigation
     - 📄 `imagePaste.ts` — paste and drop of images
     - 📄 `l10n.ts` — webview localization bundle lookup
     - 📄 `viewState.ts` — scroll position and mode kept across reloads
@@ -341,7 +342,7 @@ script-src 'nonce-${nonce}';
 ### Phase 6: Speed and reliability (2–3 days)
 - [x] **Large files.** Measured in headless Edge with the real webview bundle (a mix of headings, lists, tables, math, code and rules; `node` harness in the scratchpad, not in the repo): at 25,000 lines / 0.5 MB typing took about 27 ms and a cursor move 18 ms; at 5 MB (259,000 lines) 184 ms and 134 ms; at 15 MB 488 ms and 348 ms. The cause was the block field walking the whole tree on every keystroke and cursor move. It now keeps its decorations and recollects only the top-level blocks that can have changed (`blockPreview` in `blocks.ts`): around each edit (in the old and the new tree, widened until the two trees agree about the next block, since an opened code fence swallows what follows), around the old and new selection, and any part of the document the parser has reached since. Results: 0.5 MB 9 ms / 4 ms, 5 MB 33 ms / 8 ms, 15 MB 84 ms / 17 ms. A randomized test (`blockField.test.ts`: 24 seeds of 300 random edits, cursor moves and parse steps) checks that the result always equals a full rebuild; it found two real bugs (table cell positions were absolute and went stale when text above changed, so they now count from the start of the table; and blocks after an edit that change structure). Inline decorations were already limited to the visible part. Not changed: CodeMirror parses in the background with a budget of about 3 s of work per 30 s, so at 15 MB the end of the file can take a few seconds to be formatted after a jump there (5 MB: about 1 s to the middle).
 - [x] **IME input** (Chinese, Japanese, Korean): while a composition is under way both preview layers keep what they have, moved along with the typing, and catch up in one go when it ends (`composition.ts`: `composingField`, set from the composition events with a release on blur or on a key that is not part of a composition, so it cannot stay stuck; the inline plugin also checks `view.composing`). `WebviewSync` also holds intermediate composition edits (`view.composing` / `input.type.compose`) and flushes them as one combined edit when composition ends or on blur, so the file does not briefly hold unfinished pinyin and VS Code's undo removes the whole composed word in one step. Checked with Edge's own composition events (`Input.imeSetComposition`: 'n', 'ni', '你', '你h', '你好', commit): the text came out right and the heading symbols revealed afterwards.
-- [x] **Git change bars (`src/lineDiff.ts`, `webview/gitGutter.ts`):** Myers $O((M+N)D)$ line diff compares the working text with the staged Git version so even far-apart edits in large files keep separate change bars without allocating an $O(m \times n)$ table.
+- [x] **Git change bars (`src/lineDiff.ts`, `webview/gitGutter.ts`):** Myers $O((M+N)D)$ line diff compares the working text with the staged Git version so even far-apart edits in large files keep separate change bars without allocating an $O(m \times n)$ table. Clicking any bar (including on collapsed block widgets) toggles an inline diff peek widget with inline changed-substring highlights, one-click minimal-diff hunk revert (disabled in Reading mode), and `Alt+F5` / `Shift+Alt+F5` navigation (`mdEditor.nextChange`, `mdEditor.previousChange`).
 - [x] Chinese input checked by hand on Windows (the user, 2026-10-28: worked).
 - [ ] Still to try by hand: Japanese and Korean on Windows, and any IME on macOS, in a heading, in bold text and inside a table cell.
 - [x] Handle the webview being hidden and shown again without `retainContextWhenHidden`: on `ready` the host sends `init` again (that path already worked), and the selection and the scroll position (as the offset of the line at the top, so widgets of a different height do not matter) come back from `getState`/`setState` (`viewState.ts`, saved 250 ms after a change, checked against the new text's length). The mode is kept by the host. Checked in the browser harness: given a saved state the editor opens on the right line with the right text selected. Not yet seen by hiding a real tab in VS Code.

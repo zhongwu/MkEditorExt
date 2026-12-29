@@ -2,7 +2,7 @@ import type { EditorView } from '@codemirror/view';
 import type { EditorSettings, HostMessage, Mode } from '../src/protocol';
 import { commands } from './commands';
 import { imageAlt, imageMarkdown } from '../src/images';
-import { setGitBase } from './gitGutter';
+import { navigateChange, setGitBase } from './gitGutter';
 import { createEditor, remoteChange, revealLine, setRenderHtml } from './editor';
 import { readBase64 } from './imagePaste';
 import { highlightCodeBlocks } from './livePreview/languages';
@@ -156,6 +156,10 @@ window.addEventListener('message', (event: MessageEvent<HostMessage>) => {
   if (message.type === 'gitBase') {
     gitBase = message.text;
     if (view) setGitBase(view, gitBase);
+    return;
+  }
+  if (message.type === 'navigateChange') {
+    if (view) navigateChange(view, message.direction);
     return;
   }
   if (message.type === 'revealLine') {

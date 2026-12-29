@@ -17,6 +17,7 @@ import {
   toggleTask,
   toggleWrap,
 } from '../../webview/commands';
+import { diffHunks, hunkLineRange, revertHunkEdit } from '../../src/lineDiff';
 import { collectBlocks } from '../../webview/livePreview/blocks';
 import { cellChange } from '../../webview/livePreview/tableEdit';
 import { checkboxChange } from '../../webview/livePreview/widgets';
@@ -185,5 +186,32 @@ describe.each(files)('%s', (name) => {
         }
       });
     }
+  });
+
+  it('reverts a single Git hunk without touching other changes or line endings', () => {
+    const eol = crlf ? '\r\n' : '\n';
+    const oldLines = normalized.split('\n');
+    if (oldLines.length < 4) return;
+    const editedLines = [...oldLines];
+    editedLines[0] = editedLines[0] + ' [edited-top]';
+    const lastIdx = editedLines.length - 1;
+    editedLines[lastIdx] = editedLines[lastIdx] + ' [edited-bottom]';
+
+    const editedOriginal = editedLines.join(eol);
+    const hunks = diffHunks(oldLines, editedLines);
+    expect(hunks.length).toBe(2);
+
+    const state = EditorState.create({ doc: editedLines.join('\n') });
+    const tr = state.update({ changes: revertHunkEdit(state.doc, oldLines, hunks[0]) });
+    const result = applyTextChanges(editedOriginal, toTextChanges(tr.changes, state.doc), eol);
+
+    const revertedRange = hunkLineRange(hunks[0], state.doc.lines);
+    expect(changedLines(editedOriginal, result)).toEqual({
+      from: revertedRange.start,
+      to: revertedRange.end + 1,
+    });
+    expect(result.split(lineBreak)[0]).toBe(oldLines[0]);
+    expect(result.split(lineBreak)[lastIdx]).toBe(editedLines[lastIdx]);
+    if (crlf) expect(result.replace(/\r\n/g, '')).not.toMatch(/[\r\n]/);
   });
 });

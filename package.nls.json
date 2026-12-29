@@ -9,6 +9,8 @@
   "command.insertImage.title": "Insert Image",
   "command.exportHtml.title": "Export to HTML",
   "command.exportPdf.title": "Export to PDF",
+  "command.nextChange.title": "Go to Next Change",
+  "command.previousChange.title": "Go to Previous Change",
   "command.category": "Markdown Minimal Diff Editor",
   "configuration.title": "Markdown Minimal Diff Editor",
   "config.defaultMode.description": "How a Markdown file is shown when you open it. The mode you last picked in this workspace is used instead, once you have picked one.",

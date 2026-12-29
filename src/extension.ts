@@ -68,6 +68,16 @@ export function activate(context: vscode.ExtensionContext): void {
         void needsEditor();
       }
     }),
+    vscode.commands.registerCommand('mdEditor.nextChange', () => {
+      if (!provider.navigateChange('next')) {
+        void needsEditor();
+      }
+    }),
+    vscode.commands.registerCommand('mdEditor.previousChange', () => {
+      if (!provider.navigateChange('previous')) {
+        void needsEditor();
+      }
+    }),
     // One shortcut to and from plain Markdown, the mode that suits screen readers best.
     vscode.commands.registerCommand('mdEditor.toggleSource', () => {
       const mode = provider.activeMode();

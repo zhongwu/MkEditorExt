@@ -121,6 +121,16 @@ export class MdEditorProvider implements vscode.CustomTextEditorProvider {
     return true;
   }
 
+  /** Jumps to the next or previous Git change in the focused editor; returns false if none has focus. */
+  navigateChange(direction: 'next' | 'previous'): boolean {
+    const editor = this.activeEditor();
+    if (!editor) {
+      return false;
+    }
+    editor.post({ type: 'navigateChange', direction });
+    return true;
+  }
+
   /** The document of the editor that has focus, if any. */
   activeDocument(): vscode.TextDocument | undefined {
     return this.activeEditor()?.document;
